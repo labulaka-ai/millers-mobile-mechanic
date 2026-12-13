@@ -1,0 +1,1806 @@
+/* ==========================================================================
+   Miller's Mobile Mechanic — Austin Field-Service Precision Ledger
+   Zero-bloat static design system
+   ========================================================================== */
+
+:root {
+  /* Asphalt Graphite Dark Surfaces */
+  --bg-dark: #101214;
+  --surface-dark: #171A1F;
+  --surface-dark-2: #1E2229;
+  --border-dark: #282D36;
+  --border-dark-strong: #373E4B;
+  --text-chalk: #F4F2EB;
+  --text-muted-dark: #9AA0A6;
+
+  /* Shop-Manual Chalk Contrast Surfaces */
+  --bg-chalk: #F4F2EB;
+  --surface-chalk: #EAE6DA;
+  --border-chalk: #E6E2D6;
+  --border-chalk-strong: #CEC8B8;
+  --text-ink: #141619;
+  --text-muted-chalk: #4B5058;
+
+  /* Precision Signal Accents */
+  --accent-orange: #E25822;
+  --accent-orange-hover: #C84615;
+  --accent-orange-ink: #B53E10;
+  --accent-amber: #D99B26;
+
+  /* Typography */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --container: 1200px;
+  --header-h: 68px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-chalk);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 12px 18px;
+  background: var(--accent-orange);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: clamp(18px, 4vw, 36px);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+  white-space: nowrap;
+}
+
+.btn-lg {
+  padding: 15px 22px;
+  font-size: 0.98rem;
+}
+
+.btn-primary {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  border-color: var(--accent-orange);
+  text-shadow: 0 1px 1px rgba(16, 18, 20, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-orange-hover);
+  border-color: var(--accent-orange-hover);
+}
+
+.btn-secondary {
+  background-color: rgba(23, 26, 31, 0.85);
+  color: var(--text-chalk);
+  border-color: var(--border-dark-strong);
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-dark-2);
+  border-color: var(--text-chalk);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-chalk);
+  border-color: var(--border-dark-strong);
+}
+
+.btn-ghost:hover {
+  background-color: var(--surface-dark-2);
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background-color: rgba(16, 18, 20, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  color: var(--text-chalk);
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted-dark);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted-dark);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.nav-link:hover {
+  color: var(--text-chalk);
+  border-bottom-color: var(--accent-orange);
+}
+
+.header-cta {
+  padding: 10px 15px;
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   Band 1: Asymmetric Full-Bleed Architectural Hero
+   ========================================================================== */
+
+.hero-band {
+  position: relative;
+  min-height: clamp(610px, calc(100vh - var(--header-h)), 820px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-dark);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 46%;
+}
+
+/* Directional dark scrim guaranteeing >= 10:1 text contrast on left lockup while showing sedan + mobile van on right */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 18, 20, 0.96) 0%,
+      rgba(16, 18, 20, 0.90) 38%,
+      rgba(16, 18, 20, 0.58) 62%,
+      rgba(16, 18, 20, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 18, 20, 0.45) 0%,
+      rgba(16, 18, 20, 0.08) 40%,
+      rgba(16, 18, 20, 0.88) 100%
+    );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(56px, 8vh, 96px);
+  padding-bottom: clamp(44px, 6vh, 72px);
+}
+
+.hero-lockup {
+  max-width: 650px;
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 6px 12px;
+  background-color: rgba(16, 18, 20, 0.78);
+  border: 1px solid var(--border-dark-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  color: var(--accent-amber);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-orange);
+  box-shadow: 0 0 0 4px rgba(226, 88, 34, 0.24);
+  flex-shrink: 0;
+}
+
+.hero-title {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.85rem, 6.2vw, 5.15rem);
+  line-height: 0.96;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--text-chalk);
+}
+
+.hero-lead {
+  margin: 0 0 30px;
+  max-width: 560px;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.62;
+  color: #D9D6CE;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-telemetry {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(16, 18, 20, 0.88);
+  border-top: 1px solid var(--border-dark);
+  backdrop-filter: blur(8px);
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 15px 0;
+}
+
+.telemetry-item:not(:first-child) {
+  padding-left: 24px;
+  border-left: 1px solid var(--border-dark);
+}
+
+.telemetry-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted-dark);
+}
+
+.telemetry-value {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-chalk);
+}
+
+/* ==========================================================================
+   Shared Band Rhythm & Section Typography
+   ========================================================================== */
+
+.band {
+  padding-block: clamp(64px, 8vw, 108px);
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-h) + 18px);
+}
+
+.band-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-chalk);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.band-chalk {
+  background-color: var(--bg-chalk);
+  color: var(--text-ink);
+  border-bottom: 1px solid var(--border-chalk-strong);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.eyebrow-dark {
+  color: var(--accent-amber);
+}
+
+.eyebrow-chalk {
+  color: var(--accent-orange-ink);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+  line-height: 0.98;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.title-dark {
+  color: var(--text-chalk);
+}
+
+.title-chalk {
+  color: var(--text-ink);
+}
+
+.section-header-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: 24px 40px;
+  margin-bottom: clamp(32px, 4.5vw, 52px);
+}
+
+.section-note {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.note-dark {
+  color: var(--text-muted-dark);
+}
+
+.note-chalk {
+  color: var(--text-muted-chalk);
+}
+
+.mono-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted-dark);
+}
+
+/* ==========================================================================
+   Band 2: Craft & Precision Section (Chalk)
+   ========================================================================== */
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+.craft-figure {
+  margin: 0;
+}
+
+.craft-image-frame {
+  border: 1px solid var(--border-chalk-strong);
+  background-color: var(--bg-dark);
+  padding: 8px;
+}
+
+.craft-image-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.craft-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  color: var(--text-muted-chalk);
+}
+
+.section-intro {
+  margin: 18px 0 28px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.intro-chalk {
+  color: var(--text-muted-chalk);
+}
+
+.protocol-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-chalk-strong);
+}
+
+.protocol-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-chalk-strong);
+}
+
+.protocol-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--accent-orange-ink);
+}
+
+.protocol-body h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-ink);
+}
+
+.protocol-body p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted-chalk);
+}
+
+/* ==========================================================================
+   Band 3: Interactive Vehicle System CAD Blueprint (Dark)
+   ========================================================================== */
+
+.cad-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.cad-stage {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.cad-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-dark);
+  background-color: #13161A;
+}
+
+.cad-active-readout {
+  color: var(--accent-amber);
+}
+
+.cad-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 840 / 400;
+  background-color: #0D0F12;
+  overflow: hidden;
+}
+
+.cad-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cad-layer {
+  color: #4A5260;
+  transition: color 200ms ease, opacity 200ms ease;
+  opacity: 0.55;
+}
+
+.cad-layer .cad-zone-ring {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.cad-workbench[data-active-zone="01"] .cad-layer[data-layer="01"],
+.cad-workbench[data-active-zone="02"] .cad-layer[data-layer="02"],
+.cad-workbench[data-active-zone="03"] .cad-layer[data-layer="03"],
+.cad-workbench[data-active-zone="04"] .cad-layer[data-layer="04"] {
+  color: var(--accent-orange);
+  opacity: 1;
+}
+
+.cad-workbench[data-active-zone="01"] .cad-layer[data-layer="01"] .cad-zone-ring,
+.cad-workbench[data-active-zone="02"] .cad-layer[data-layer="02"] .cad-zone-ring,
+.cad-workbench[data-active-zone="03"] .cad-layer[data-layer="03"] .cad-zone-ring,
+.cad-workbench[data-active-zone="04"] .cad-layer[data-layer="04"] .cad-zone-ring {
+  opacity: 0.9;
+}
+
+.cad-workbench[data-active-zone="01"] .cad-layer[data-layer="01"] .cad-trace,
+.cad-workbench[data-active-zone="02"] .cad-layer[data-layer="02"] .cad-trace,
+.cad-workbench[data-active-zone="03"] .cad-layer[data-layer="03"] .cad-trace,
+.cad-workbench[data-active-zone="04"] .cad-layer[data-layer="04"] .cad-trace {
+  stroke-dasharray: 8 5;
+  animation: trace-flow 2.4s linear infinite;
+}
+
+@keyframes trace-flow {
+  from {
+    stroke-dashoffset: 26;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cad-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-dark-strong);
+  background-color: rgba(16, 18, 20, 0.92);
+  color: var(--text-chalk);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 2;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.cad-pin:hover {
+  border-color: var(--accent-amber);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.cad-pin.is-active {
+  background-color: var(--accent-orange);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 0 6px rgba(226, 88, 34, 0.25);
+}
+
+.cad-pin-num {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.cad-pin-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-orange);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cad-pin.is-active .cad-pin-pulse {
+  animation: pin-ripple 2.2s ease-out infinite;
+}
+
+@keyframes pin-ripple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.cad-zone-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-dark);
+  background-color: #13161A;
+}
+
+.cad-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 13px 14px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--border-dark);
+  border-top: 2px solid transparent;
+  text-align: left;
+  color: var(--text-muted-dark);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.cad-tab:last-child {
+  border-right: 0;
+}
+
+.cad-tab:hover {
+  background-color: var(--surface-dark-2);
+  color: var(--text-chalk);
+}
+
+.cad-tab.is-active {
+  background-color: var(--surface-dark);
+  color: var(--text-chalk);
+  border-top-color: var(--accent-orange);
+}
+
+.cad-tab-idx {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-amber);
+}
+
+.cad-tab.is-active .cad-tab-idx {
+  color: var(--accent-orange);
+}
+
+.cad-tab-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cad-stage-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border-dark);
+  background-color: #111418;
+}
+
+.cad-kit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px 16px;
+}
+
+.cad-kit-item:not(:first-child) {
+  border-left: 1px solid var(--border-dark);
+}
+
+.cad-kit-label {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-amber);
+}
+
+.cad-kit-val {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-muted-dark);
+}
+
+/* Right: Live Spec Card */
+.cad-spec-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-top: 3px solid var(--accent-orange);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  min-width: 0;
+}
+
+.spec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.spec-index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent-amber);
+}
+
+.spec-badge {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 2px;
+  border: 1px solid var(--border-dark-strong);
+  background-color: #121519;
+  color: var(--text-chalk);
+}
+
+.spec-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.85rem;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--text-chalk);
+}
+
+.spec-summary {
+  margin: 0 0 20px;
+  font-size: 0.94rem;
+  color: #D2D5D9;
+}
+
+.spec-block {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.spec-block-label {
+  margin: 0 0 9px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  color: var(--accent-amber);
+}
+
+.spec-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-chalk);
+}
+
+.spec-list li::marker {
+  color: var(--accent-orange);
+}
+
+.spec-detail {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--text-muted-dark);
+}
+
+.spec-block-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.spec-dispatch-btn {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Band 4: 01–04 Architectural Service Ledger (Chalk)
+   ========================================================================== */
+
+.service-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--text-ink);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 16px 32px;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border-chalk-strong);
+  transition: background-color 150ms ease;
+}
+
+.ledger-index {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.65rem;
+  line-height: 0.9;
+  color: var(--accent-orange-ink);
+}
+
+.ledger-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.65rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--text-ink);
+}
+
+.ledger-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-muted-chalk);
+}
+
+.ledger-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: right;
+}
+
+.ledger-tags {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  color: var(--text-muted-chalk);
+}
+
+.ledger-link {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--accent-orange-ink);
+  border-bottom: 1.5px solid var(--accent-orange-ink);
+  padding-bottom: 2px;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.ledger-link:hover {
+  color: var(--text-ink);
+  border-bottom-color: var(--text-ink);
+}
+
+/* ==========================================================================
+   Band 5: Interactive Austin Dispatch Triage & SMS Quote Builder (Dark)
+   ========================================================================== */
+
+.dispatch-bay {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 28px;
+  background-color: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  padding: clamp(20px, 3vw, 34px);
+}
+
+.dispatch-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+
+.triage-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.triage-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  color: var(--text-chalk);
+}
+
+.triage-step {
+  color: var(--accent-amber);
+  padding: 2px 7px;
+  border: 1px solid var(--border-dark-strong);
+  border-radius: 2px;
+  background-color: #121519;
+}
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.triage-chip {
+  text-align: left;
+  padding: 12px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark-strong);
+  background-color: #121519;
+  color: #D0D4DA;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.triage-chip:hover {
+  border-color: var(--accent-amber);
+  color: var(--text-chalk);
+}
+
+.triage-chip.is-selected {
+  background-color: rgba(226, 88, 34, 0.16);
+  border-color: var(--accent-orange);
+  color: var(--text-chalk);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent-orange);
+}
+
+.triage-input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark-strong);
+  background-color: #101214;
+  color: var(--text-chalk);
+  font-size: 0.95rem;
+}
+
+.triage-input::placeholder {
+  color: #747B86;
+}
+
+.triage-input:focus {
+  border-color: var(--accent-orange);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(226, 88, 34, 0.28);
+}
+
+.triage-hint {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted-dark);
+}
+
+/* Right Output Column */
+.dispatch-output {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  background-color: #121519;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  min-width: 0;
+}
+
+.output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.output-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-amber);
+  margin-bottom: 5px;
+}
+
+.output-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.65rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--text-chalk);
+}
+
+.output-hub-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border: 1px solid var(--border-dark-strong);
+  color: var(--text-muted-dark);
+  white-space: nowrap;
+}
+
+.triage-checklist {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.91rem;
+  color: #E3E1DA;
+}
+
+.triage-checklist li::marker {
+  color: var(--accent-orange);
+}
+
+.brief-terminal {
+  border: 1px solid var(--border-dark-strong);
+  background-color: #0B0D0F;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.brief-terminal-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background-color: #171A1F;
+  border-bottom: 1px solid var(--border-dark);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted-dark);
+}
+
+.brief-preview {
+  margin: 0;
+  padding: 13px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-chalk);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.dispatch-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.btn-dispatch-main {
+  grid-column: 1 / -1;
+  padding: 14px 18px;
+}
+
+.dispatch-direct-call {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted-dark);
+}
+
+.dispatch-direct-call a {
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Coverage Corridor Bar */
+.coverage-bar {
+  margin-top: 24px;
+  padding: 18px 20px;
+  background-color: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+}
+
+.coverage-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.coverage-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coverage-pills li {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  padding: 6px 11px;
+  border: 1px solid var(--border-dark-strong);
+  background-color: #121519;
+  color: var(--text-chalk);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Band 6: Verified Google Reviews (Chalk)
+   ========================================================================== */
+
+.reviews-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 28px 40px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+.reviews-summary-quotes {
+  margin: 18px 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-muted-chalk);
+}
+
+.reviews-summary-quotes span {
+  color: var(--text-ink);
+  font-weight: 600;
+}
+
+.rating-ledger-box {
+  padding: 22px;
+  background-color: var(--surface-chalk);
+  border: 1px solid var(--border-chalk-strong);
+  border-top: 3px solid var(--text-ink);
+}
+
+.rating-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1;
+}
+
+.rating-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.4rem;
+  color: var(--text-ink);
+}
+
+.rating-star {
+  font-size: 2.2rem;
+  color: var(--accent-orange-ink);
+}
+
+.rating-count {
+  margin: 6px 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  color: var(--text-muted-chalk);
+}
+
+.review-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.review-highlights li {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 9px;
+  background-color: var(--bg-chalk);
+  border: 1px solid var(--border-chalk-strong);
+  color: var(--text-ink);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.review-entry {
+  padding-top: 22px;
+  border-top: 2px solid var(--text-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.review-author {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-ink);
+}
+
+.review-source {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted-chalk);
+}
+
+.review-stars {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-orange-ink);
+  white-space: nowrap;
+}
+
+.review-quote {
+  margin: 0;
+  font-size: 1.03rem;
+  line-height: 1.68;
+  color: var(--text-ink);
+}
+
+/* ==========================================================================
+   Band 7: Grounded Technical Footer (Dark)
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--bg-dark);
+  color: var(--text-chalk);
+  padding: 64px 0 36px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 36px 44px;
+  padding-bottom: 42px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.footer-brand {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  color: var(--text-chalk);
+}
+
+.footer-copy {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--text-muted-dark);
+  max-width: 400px;
+}
+
+.footer-coords {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--accent-amber);
+}
+
+.footer-heading {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-chalk);
+}
+
+.footer-dl {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.footer-dl dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted-dark);
+  margin-bottom: 2px;
+}
+
+.footer-dl dd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-chalk);
+}
+
+.footer-dl a {
+  color: var(--text-chalk);
+  text-decoration: underline;
+  text-decoration-color: var(--border-dark-strong);
+  text-underline-offset: 3px;
+}
+
+.footer-dl a:hover {
+  color: var(--accent-amber);
+  text-decoration-color: var(--accent-amber);
+}
+
+.footer-areas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  font-size: 0.88rem;
+  color: var(--text-muted-dark);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted-dark);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-top-link {
+  color: var(--text-chalk);
+}
+
+.footer-top-link:hover {
+  color: var(--accent-amber);
+}
+
+/* ==========================================================================
+   Mobile Sticky Bottom Action Bar (<= 64px height)
+   ========================================================================== */
+
+.mobile-action-bar {
+  display: none;
+}
+
+/* ==========================================================================
+   404 Error Page
+   ========================================================================== */
+
+.page-404 {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.error-shell {
+  width: 100%;
+  max-width: 620px;
+}
+
+.error-card {
+  background-color: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-top: 3px solid var(--accent-orange);
+  padding: clamp(28px, 5vw, 44px);
+}
+
+.error-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 0.98;
+  color: var(--text-chalk);
+}
+
+.error-copy {
+  margin: 0 0 26px;
+  color: var(--text-muted-dark);
+  font-size: 0.98rem;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.error-meta {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-dark);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-amber);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .section-header-row,
+  .craft-grid,
+  .cad-workbench,
+  .dispatch-bay,
+  .reviews-header,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ledger-row {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .ledger-meta {
+    grid-column: 2;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 58px;
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 10px;
+  }
+
+  .brand-lockup {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-name {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 0.6rem;
+  }
+
+  .header-cta {
+    padding: 8px 10px;
+    font-size: 0.74rem;
+    gap: 5px;
+  }
+
+  .cta-prefix {
+    display: none;
+  }
+
+  .cad-stage-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cad-kit-item:not(:first-child) {
+    border-left: 0;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .header-cta .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hero-band {
+    min-height: 540px;
+  }
+
+  .hero-media img {
+    object-position: 64% 40%;
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(16, 18, 20, 0.88) 0%,
+        rgba(16, 18, 20, 0.72) 48%,
+        rgba(16, 18, 20, 0.94) 100%
+      );
+  }
+
+  .hero-content {
+    padding-top: 38px;
+    padding-bottom: 34px;
+  }
+
+  .hero-status {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .telemetry-item {
+    padding: 11px 0;
+  }
+
+  .telemetry-item:not(:first-child) {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .cad-pin {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cad-pin-num {
+    font-size: 0.68rem;
+  }
+
+  .cad-zone-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cad-tab {
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .chip-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dispatch-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reviews-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ledger-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ledger-meta {
+    grid-column: 1;
+  }
+
+  .footer-areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Leave clear space so sticky mobile action bar never overlaps footer */
+  .site-footer {
+    padding-bottom: 92px;
+  }
+
+  .mobile-action-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    height: 58px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: #101214;
+    border-top: 1px solid var(--border-dark-strong);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  .mobile-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    letter-spacing: 0.01em;
+    padding: 0 10px;
+  }
+
+  .mobile-action-call {
+    background-color: var(--accent-orange);
+    color: #ffffff;
+  }
+
+  .mobile-action-sms {
+    background-color: var(--surface-dark);
+    color: var(--text-chalk);
+    border-left: 1px solid var(--border-dark-strong);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
